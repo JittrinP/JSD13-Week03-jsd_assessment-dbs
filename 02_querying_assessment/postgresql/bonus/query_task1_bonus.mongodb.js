@@ -8,6 +8,10 @@
 // Hint: Write a query on the menu_items collection to find the name and price
 // of all documents where the category is 'Side'.
 
+use ("chrome-burger-db")
+
+db.menu_items.find({category : "Side"},{name :1 , price: 1 , _id: 0})
+
 // ---------------------------------------------------------------
 // Your thinking process (required)
 // ---------------------------------------------------------------
@@ -17,5 +21,6 @@
 // Write in English or Thai. Do not skip this step.
 //
 // Your thinking:
-// 1.
-//
+// 1.first , it need to use data from chrome-burger-db
+// 2.then, it need to query item from menu_items , so i will use db.menu_items.find({querry},{projection})
+// 3.about querry session, filter by catergory : "Side". projection , it need to show name and price but no _id. So, it will use name :1 , price: 1 , _id: 0 (1 is show , 0 : don't show)

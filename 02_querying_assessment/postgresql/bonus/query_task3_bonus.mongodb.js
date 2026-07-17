@@ -10,6 +10,26 @@
 // The result should show each staff member's full name and their total order count,
 // ordered by the count in descending order.
 
+use("chrome-burger-db");
+
+db.orders.aggregate([
+   {
+    $group: {
+      _id: "$staff",
+      Total_order: { $sum: 1 },
+    },
+  },
+  {
+    $project: {
+      Full_Name: { $concat: ["$_id.first_name", " ", "$_id.last_name"] },
+      _id : 0 ,
+      Total_order :1,
+    },
+  },
+  {
+    $sort : {Total_order : -1}
+  }
+]);
 // ---------------------------------------------------------------
 // Your thinking process (required)
 // ---------------------------------------------------------------
@@ -19,4 +39,6 @@
 // Write in English or Thai. Do not skip this step.
 //
 // Your thinking:
-//
+// 1.first , i need to count order for staff data by using $group and select id is staff and sum every time by same staff id +1 
+// 2.Then, i filter only name and total order from 1. and delete _id
+// 3.but it is need to use full .so, i select to use concat and joint between first and last name.

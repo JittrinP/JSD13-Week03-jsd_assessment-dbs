@@ -10,6 +10,31 @@
 // collection, then filter where the supplier name is 'Freshest Farm Produce' and return
 // only the ingredient names.
 
+use("chrome-burger-db")
+
+db.ingredients.aggregate([
+    {
+        $lookup: {
+          from: "suppliers",
+          localField: "supplier_id",
+          foreignField: "_id",
+          as: "supplier_info"
+        }
+    },
+    {
+        $unwind: {
+      path: "$supplier_info",
+    }
+    },
+    {
+        $project :{
+            "supplier_info.name" : "Freshest Farm Produce",
+            _id : 0 ,
+            name : 1
+        }
+    }
+])
+
 // ---------------------------------------------------------------
 // Your thinking process (required)
 // ---------------------------------------------------------------
@@ -19,4 +44,7 @@
 // Write in English or Thai. Do not skip this step.
 //
 // Your thinking:
-//
+//1. i need to joint ingredients and supplier because i can show data from ingredients name and supplier name (in ingredient database , it have only supplier id)
+//2. from 1. i use aggregate by create joint data supplier_info. it can use by supplier id
+//3. Supplier name is located in [] .so, i have to delete [] by using unwind in supplier_info
+//4.finally, i filter data by project , and supplier data is in supplier info .so, i have to use supplier.name to entry to supplier name , and delete id
