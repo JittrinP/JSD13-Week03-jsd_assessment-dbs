@@ -8,6 +8,10 @@
 // Bonus: The dataset is identical in the PostgreSQL database, meaning the same business insight can be retrieved.
 // Write the equivalent query for PostgreSQL. See query_task3_bonus.sql
 
+use ("chrome-burger-db")
+
+db.ingredients.find({"stock_level" :{$gte :100.00}})
+
 // ---------------------------------------------------------------
 // Your thinking process (required)
 // ---------------------------------------------------------------
@@ -17,4 +21,6 @@
 // Write in English or Thai. Do not skip this step.
 //
 // Your thinking:
-//
+// 1. From question , it need to query all "ingredients" collection but stock level more than 100 or equal
+// 2. For projection section , i need to use {$gte:100} to define more than 100 or equal 100
+// 3. Due to find all , i don't have any query code. So, code will be db.ingredients.find({"stock_level" :{$gte :100.00}})

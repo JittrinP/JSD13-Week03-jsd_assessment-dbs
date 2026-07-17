@@ -8,6 +8,9 @@
 -- Hint: Write a query to find the name and price of all rows in the MenuItems table
 -- where the price is less than 10.
 
+SELECT name , price FROM menuitems
+WHERE price <= '10'
+
 -- ---------------------------------------------------------------
 -- Your thinking process (required)
 -- ---------------------------------------------------------------
@@ -17,4 +20,5 @@
 -- Write in English or Thai. Do not skip this step.
 --
 -- Your thinking:
---
+-- 1. it need to select name and price from menuitems table by SELECT name , price FROM menuitems
+-- 2. i will filter by price less than 10 by using where price <= '10'

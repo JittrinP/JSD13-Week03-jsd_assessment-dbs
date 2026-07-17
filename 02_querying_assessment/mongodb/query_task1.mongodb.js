@@ -8,6 +8,11 @@
 // Bonus: The dataset is identical in the PostgreSQL database, meaning the same business insight can be retrieved.
 // Write the equivalent query for PostgreSQL. See query_task1_bonus.sql
 
+use("chrome-burger-db")
+
+db.menu_items.find({price : {$lt:10.00}})
+
+
 // ---------------------------------------------------------------
 // Your thinking process (required)
 // ---------------------------------------------------------------
@@ -18,3 +23,8 @@
 //
 // Your thinking:
 //
+// Ans :    1. From task 1. i need to query data prices less than 10.00 from menu_item and chrome burger database
+//          2. i classify from 1. to coding ; chrome-burger-db is database. so, i declare use("chrome-burger-db") for database selection , menu item is collection , price is field.
+//          3. i query by use .find function , so i use db.menu_items.find() 
+//          4. Condition ; it need to find price less than 10 . so, we need to use {&lt : price }. 
+//          5. finally , i combine all information to db.menu_items.find({price : {$lt:10.00}})

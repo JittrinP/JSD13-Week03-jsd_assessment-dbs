@@ -8,6 +8,9 @@
 -- Bonus: The dataset is identical in the MongoDB database, meaning the same business insight can be retrieved.
 -- Write the equivalent query for MongoDB. See query_task4_bonus.mongodb.js
 
+SELECT ingredients.name AS ingredients_name , suppliers.name AS supplier_name, ingredients.stock_level FROM ingredients
+INNER JOIN suppliers ON ingredients.supplier_id = suppliers.supplier_id
+WHERE suppliers.name = 'Freshest Farm Produce'
 -- ---------------------------------------------------------------
 -- Your thinking process (required)
 -- ---------------------------------------------------------------
@@ -17,4 +20,6 @@
 -- Write in English or Thai. Do not skip this step.
 --
 -- Your thinking:
---
+-- 1. first , i will find all ingredients  and scope from the question. it is need only ingredient name and supplier id. then, i select the column only ingredents and supplier name but supplier name is need to bring from supplier table.
+-- 2. So, i need to attach the supplier and ingredients by supplier id. so, i will use inner join by same supplier name.
+-- 3. i need to filter by supplier name only Freshest Farm Produce.

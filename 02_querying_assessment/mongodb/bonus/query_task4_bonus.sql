@@ -8,6 +8,9 @@
 -- Hint: Write a query that uses an aggregate function on the Orders table
 -- to sum the total_price across all orders, returning the result as total_revenue.
 
+SELECT Sum(total_price) FROM orders
+
+
 -- ---------------------------------------------------------------
 -- Your thinking process (required)
 -- ---------------------------------------------------------------
@@ -17,4 +20,5 @@
 -- Write in English or Thai. Do not skip this step.
 --
 -- Your thinking:
---
+-- 1. Sum total price from total price colume and orders tables
+-- 2. So, i will use Sum(total price) from orders

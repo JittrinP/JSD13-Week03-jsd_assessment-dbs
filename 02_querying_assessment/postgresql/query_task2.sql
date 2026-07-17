@@ -8,6 +8,9 @@
 -- Bonus: The dataset is identical in the MongoDB database, meaning the same business insight can be retrieved.
 -- Write the equivalent query for MongoDB. See query_task2_bonus.mongodb.js
 
+SELECT first_name , last_name FROM staff
+WHERE role = 'Cook'
+
 -- ---------------------------------------------------------------
 -- Your thinking process (required)
 -- ---------------------------------------------------------------
@@ -17,4 +20,5 @@
 -- Write in English or Thai. Do not skip this step.
 --
 -- Your thinking:
---
+-- 1. from question, i need first and last name (colume) of staff (table) . so, i will use select colume and from table
+-- 2. i need to select cook role . so, i will use WHERE for selecting condition role = cook

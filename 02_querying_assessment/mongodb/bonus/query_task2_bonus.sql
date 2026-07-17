@@ -9,6 +9,10 @@
 -- for all orders handled by Jane Doe. You will need to join with the Staff table
 -- to filter by the staff member's name.
 
+SELECT concat(staff.first_name, ' ',staff.last_name) , orders.order_date, orders.total_price from orders
+inner join staff on orders.staff_id = staff.staff_id
+where staff.first_name = 'Jane' AND staff.last_name ='Doe'
+
 -- ---------------------------------------------------------------
 -- Your thinking process (required)
 -- ---------------------------------------------------------------
@@ -18,4 +22,6 @@
 -- Write in English or Thai. Do not skip this step.
 --
 -- Your thinking:
---
+-- 1. i start from find order date and total price from orders table , 
+-- 2. but it is need to filter by staff member name. so, it need to join with staff table (join by staff id) for using staff name filter.
+-- 3. filter by first name "Jane" and last name  "Doe" using by and

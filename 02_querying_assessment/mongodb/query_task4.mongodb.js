@@ -9,6 +9,23 @@
 // Bonus: The dataset is identical in the PostgreSQL database, meaning the same business insight can be retrieved.
 // Write the equivalent query for PostgreSQL. See query_task4_bonus.sql
 
+use("chrome-burger-db");
+db.orders.aggregate([
+  {
+    $group: {
+      _id: null,
+      total_revenue: { $sum: "$total_price" },
+    }
+  },
+  {
+    $project: {
+      _id : 0
+    }
+  }
+]);
+
+
+
 // ---------------------------------------------------------------
 // Your thinking process (required)
 // ---------------------------------------------------------------
@@ -18,4 +35,8 @@
 // Write in English or Thai. Do not skip this step.
 //
 // Your thinking:
-//
+// 1. from question , it need to sum all price in order collection to total_revenue. So, i will use $group and $sum for sum all of order (select all of it)
+// 2. show data only total revenue. so, i will use $project and delete _id by _id:0
+// 3. to use aggregate . it is need to get array [] and separate the stage by {}
+// 4. for stage group , it need to select data for sum. so, it need all orders. i will use _id : null , and create new field name "total_revenue" , by $sum from total_price field.
+// 5. for stage project , it have to show only total_revenue . from the result that don't have $project. it show _id also. that why i need to delete _id by using $project :{_id:0}

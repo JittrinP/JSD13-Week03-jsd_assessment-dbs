@@ -8,6 +8,10 @@
 -- Bonus: The dataset is identical in the MongoDB database, meaning the same business insight can be retrieved.
 -- Write the equivalent query for MongoDB. See query_task1_bonus.mongodb.js
 
+SELECT name , price FROM menuitems
+WHERE category = 'Side'
+
+
 -- ---------------------------------------------------------------
 -- Your thinking process (required)
 -- ---------------------------------------------------------------
@@ -17,4 +21,5 @@
 -- Write in English or Thai. Do not skip this step.
 --
 -- Your thinking:
---
+-- 1. From question , i will select table from menuitems , select name and price colume.
+-- 2. i will select only side category so, i will use WHERE category
